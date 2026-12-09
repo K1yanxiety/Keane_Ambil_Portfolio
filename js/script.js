@@ -84,11 +84,11 @@ root.classList.add('js-ready');
 
     try { window.particlesJS('particles-js', {
         particles: {
-            number: { value: small ? 32 : 70, density: { enable: true, value_area: 900 } },
+           number: { value: small ? 38 : 85, density: { enable: true, value_area: 900 } },
             color: { value: color },
             shape: { type: 'circle' },
             opacity: { value: 0.55 },
-            size: { value: small ? 2.2 : 2.8, random: true },
+            size: { value: small ? 2.8 : 3.5, random: true },
             line_linked: { enable: true, distance: small ? 110 : 150, color: color, opacity: 0.28, width: 1 },
             move: { enable: true, speed: 1, out_mode: 'out' }
         },
