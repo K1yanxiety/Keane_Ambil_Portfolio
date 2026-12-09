@@ -50,7 +50,7 @@ Web Systems and Technologies at Caraga State University.
 ## Development Roadmap
 
 - [x] Repository setup
-- [ ] Requirements specification
+- [x] Requirements specification
 - [ ] System and interface design
 - [ ] HTML implementation
 - [ ] CSS styling
