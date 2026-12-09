@@ -10,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+    <script src="js/portrait-data.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -33,6 +35,7 @@
     <main id="main">
         <!-- Home -->
         <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="particles-layer" id="particles-js" aria-hidden="true"></div>
             <div class="hero-copy">
                 <p class="meta">BS Information Technology, Caraga State University</p>
                 <h1 id="hero-title">Designing for <span class="quiet">the web.</span></h1>
@@ -43,6 +46,7 @@
                 </div>
             </div>
             <figure class="portrait">
+                <canvas class="dot-portrait" role="img" aria-label="Dotted illustration of Keane Jon D. Ambil wearing an embroidered barong" hidden></canvas>
                 <img class="portrait-fallback" src="images/portrait.webp" width="799" height="1000" alt="Black ink illustration of Keane Jon D. Ambil wearing an embroidered barong">
             </figure>
         </section>
@@ -98,12 +102,12 @@
                     <p>An incident reporting and monitoring concept designed to help surface forest concerns and support clearer field response.</p>
                 </article>
                 <article class="project">
-                    <img src="images/Screenshot 2026-12-09 212408.png" width="520" height="260" loading="lazy" alt="FindBack item discovery interface concept">
+                    <img src="images/findback.svg" width="520" height="260" loading="lazy" alt="FindBack item discovery interface concept">
                     <h3>FindBack</h3>
                     <p>A lost-and-found web application focused on making it easier to post, browse, and reconnect people with misplaced items.</p>
                 </article>
                 <article class="project">
-                    <img src="images/Screenshot 2026-10-19 005518.png" width="520" height="260" loading="lazy" alt="Chi-Pharmakon finance management interface concept">
+                    <img src="images/chi-pharmakon.svg" width="520" height="260" loading="lazy" alt="Chi-Pharmakon finance management interface concept">
                     <h3>Chi-Pharmakon System</h3>
                     <p>A finance management system for an organization, focused on clear records, organized workflows, and a practical interface.</p>
                 </article>
