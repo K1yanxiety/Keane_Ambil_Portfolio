@@ -145,3 +145,100 @@ nav a:hover {
         max-width: 350px;
     }
 }
+
+/* General Sections */
+
+.section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(64px, 10vw, 128px) 5%;
+    border-top: 1px solid var(--line);
+}
+
+.section h2 {
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.07em;
+    margin-bottom: 48px;
+}
+
+.section h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.meta {
+    font-family: monospace;
+    font-size: 13px;
+    color: var(--quiet);
+}
+
+/* About Section */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+}
+
+.prose {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    color: var(--muted);
+}
+
+.statement {
+    font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+    line-height: 1.4;
+    letter-spacing: -0.04em;
+    color: var(--text);
+}
+
+/* Education Timeline */
+
+.timeline {
+    list-style: none;
+    margin-top: 14px;
+}
+
+.timeline li {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.timeline li:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Tools and Technologies */
+
+.tools-list {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.tools-list h3 {
+    margin-bottom: 18px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    list-style: none;
+    font-family: monospace;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+@media (max-width: 899px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
