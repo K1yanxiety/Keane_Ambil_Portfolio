@@ -5,6 +5,23 @@ in this file.
 
 ## [Unreleased]
 
+## 2026-12-10 — SEO Metadata and Search-Crawl Files
+
+#### Added
+- Added the canonical production URL, Open Graph metadata, and X (Twitter) summary-card metadata to the document head.
+- Used the existing portrait illustration as the social preview image and supplied descriptive image alternative text.
+- Added a scalable SVG favicon.
+- Added `robots.txt` with public crawling allowed and a sitemap reference.
+- Added `sitemap.xml` for the single-page portfolio URL.
+
+#### Documentation
+- Recorded the production URL and SEO setup in the README.
+- Updated the remaining evaluation tasks to distinguish implemented metadata from pending live Lighthouse and deployment verification.
+
+#### Pending
+- Verify the canonical URL, favicon, robots.txt, sitemap.xml, and social preview on the deployed Vercel site.
+- Run Lighthouse for desktop and mobile and record actual category scores.
+
 ## 2026-12-10 — Scroll-Reveal and AX-06 Semantic Review
 
 #### Added
