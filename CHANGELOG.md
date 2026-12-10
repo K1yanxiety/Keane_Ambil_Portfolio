@@ -5,6 +5,18 @@ in this file.
 
 ## [Unreleased]
 
+## 2026-12-10 — Live Project Links
+
+#### Changed
+- Linked the Forest Shield project card to https://forestshield.netlify.app/.
+- Linked the FindBack project card to https://findbackf.netlify.app/.
+- Configured both live project links to open in a new tab with `rel="noopener noreferrer"`.
+- Kept Chi-Pharmakon as a project showcase with its existing email inquiry link because it has no hosted website.
+- Updated the README, requirements specification, and testing report to describe the new destinations.
+
+#### Pending
+- Re-test the two live project links and Chi-Pharmakon inquiry behavior in the browser after this update.
+
 ## 2026-12-10 — Functional Testing Completion
 
 #### Verified by student-reported manual testing
