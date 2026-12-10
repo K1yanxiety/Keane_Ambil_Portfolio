@@ -5,6 +5,22 @@ in this file.
 
 ## [Unreleased]
 
+## 2026-12-11 — Desktop Layout Shift Investigation
+
+#### Changed
+- Changed the Google Fonts Manrope loading strategy from `display=swap` to `display=optional` to prevent a late web-font swap from shifting the hero introduction during initial rendering.
+
+#### Performance evidence
+- Recorded the first PageSpeed Insights baseline: mobile Performance 99, desktop Performance 86; Accessibility 100, Best Practices 100, and SEO 92 on both.
+- Desktop Lighthouse reported CLS 0.273. The Layout Shift Culprits diagnostic associated the shift with the hero introduction text and the Google Fonts WOFF2 resource.
+- Mobile Lighthouse reported CLS 0.061, FCP 1.5 s, LCP 1.5 s, TBT 0 ms, and Speed Index 1.5 s.
+- Desktop Lighthouse reported FCP 0.4 s, LCP 0.4 s, TBT 0 ms, and Speed Index 0.4 s.
+
+#### Pending
+- Re-run desktop and mobile Lighthouse after the font-loading change.
+- Verify the desktop CLS falls to 0.1 or less without harming typography or layout.
+- Measure the median Chrome Network Load event across three runs under Fast 4G; the full three-second NFR-02 acceptance check is not yet complete.
+
 ## 2026-12-10 — SEO Metadata and Search-Crawl Files
 
 #### Added
