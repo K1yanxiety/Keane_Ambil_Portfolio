@@ -66,6 +66,16 @@ The student confirmed that all 12 test groups passed in the local browser.
 | FT-11 | Footer and copyright | Copyright text, automatic year, Back to Top link, dark-mode appearance, and mobile layout. | PASS — user-reported |
 | FT-12 | Final responsive viewport verification | Six viewport sizes and horizontal-overflow checks. | PASS — user-reported |
 
+### Post-test change: live project destinations
+
+After the original FT-06 project gallery checks were reported passed, the portfolio was updated so the Forest Shield and FindBack project cards open their supplied live websites in a new tab. The live links use `target="_blank"` and `rel="noopener noreferrer"`. Chi-Pharmakon has no hosted website and retains its email inquiry link.
+
+| Test ID | Check | Expected result | Status |
+|---|---|---|---|
+| FT-06A | Forest Shield live project link | Clicking the Forest Shield card opens https://forestshield.netlify.app/ in a new tab. | PENDING — retest after update |
+| FT-06B | FindBack live project link | Clicking the FindBack card opens https://findbackf.netlify.app/ in a new tab. | PENDING — retest after update |
+| FT-06C | Chi-Pharmakon no-hosted-site behavior | Chi-Pharmakon does not display a fake live-demo link; its inquiry link opens the email composer. | PENDING — verify after update |
+
 ### Functional test count
 
 The 12 test groups contain 64 individual checklist items in total. The student reported all 64 as passed. These are self-reported manual results; they are not automated test-run results or independently captured browser logs.
@@ -178,7 +188,7 @@ Complete or attach the following details for the final submission evidence:
 - 9 of 9 recorded static source checks passed.
 - 12 of 12 manual functional test groups were reported passed by the student.
 - 64 of 64 individual manual checklist items were reported passed.
-- 6 responsive viewport sizes and the horizontal-overflow check were reported passed.
+- 6 responsive viewport sizes and the horizontal-overflow check were reported passed. The later project-card URL change requires the three focused FT-06A–FT-06C retests listed in Section 4.
 
 ### Still required before claiming complete quality evaluation
 
