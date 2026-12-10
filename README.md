@@ -140,13 +140,14 @@ All three project cards use optimized screenshots of their actual interfaces. Th
 
 The project's initial Software Requirements Specification is available in [docs/requirements.md](docs/requirements.md).
 
-The requirements document must be kept aligned with the implemented website. In particular, the project carousel requirement should be removed or marked as intentionally excluded because the carousel is no longer part of the design.
+The requirements document records the final scope, including the decision to exclude the project carousel. The source-level checks and pending manual test cases are documented in [docs/testing-and-evaluation.md](docs/testing-and-evaluation.md).
 
 ## Remaining Tasks
 
 - [ ] Verify all four certificate previews in a browser.
 - [ ] Test the website on desktop and mobile screen sizes.
 - [ ] Check navigation, theme switching, portrait behavior, project links, and certificate previews in a browser.
+- [ ] Confirm the dates and role descriptions in the Project Experience section.
 - [ ] Confirm that the Chi-Pharmakon screenshot contains only demonstration data approved for public display.
 - [ ] Run accessibility and performance checks; record actual results rather than estimated scores.
 - [ ] Verify the Vercel deployment and add the confirmed public URL here.
