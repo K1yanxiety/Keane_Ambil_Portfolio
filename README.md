@@ -37,6 +37,19 @@ The portfolio is designed as a lightweight static website. It uses semantic HTML
 
 > The project carousel was intentionally removed to keep the page simpler and more focused. The project showcase is presented as a static gallery.
 
+## SEO and Social Sharing
+
+The production site uses `https://dockiyan.vercel.app/` as its canonical URL.
+
+- Canonical URL prevents alternate URL variants from being treated as separate preferred pages.
+- Open Graph metadata provides title, description, site name, URL, locale, and a portrait image for link previews.
+- X (Twitter) summary-card metadata uses the same portrait image and descriptive alternative text.
+- `favicon.svg` provides a scalable browser-tab icon.
+- `robots.txt` allows public crawling and points crawlers to the sitemap.
+- `sitemap.xml` lists the single-page portfolio URL.
+
+The social preview currently uses the existing portrait illustration (`images/portrait.webp`). A dedicated landscape share graphic can be added later if a wider social preview is desired.
+
 ## Technology Stack
 
 | Technology / Tool | Use |
@@ -52,7 +65,7 @@ The portfolio is designed as a lightweight static website. It uses semantic HTML
 | Git | Local version control |
 | GitHub | Source-code repository |
 | Visual Studio Code | Development environment |
-| Vercel | Intended static-site hosting platform; deployment URL pending verification |
+| Vercel | Static hosting and production deployment (`https://dockiyan.vercel.app/`) |
 
 The website does not require a package installation or build step. Google Fonts and Particles.js are loaded from external CDNs, so those resources require an internet connection.
 
@@ -82,6 +95,9 @@ Keane_Ambil_Portfolio/
 │   ├── interactions.js
 │   ├── portrait-data.js
 │   └── script.js
+├── favicon.svg
+├── robots.txt
+├── sitemap.xml
 ├── .gitignore
 ├── CHANGELOG.md
 ├── README.md
@@ -153,10 +169,11 @@ See [docs/testing-and-evaluation.md](docs/testing-and-evaluation.md) for the tes
 
 ## Remaining Tasks
 
-- [ ] Complete the accessibility audit, including keyboard-only operation, skip link, focus visibility, semantic structure, screen-reader reading order, and color contrast.
-- [ ] Run Lighthouse for desktop and mobile; record actual performance, accessibility, best-practices, and SEO scores.
+- [x] Complete the six accessibility audit stages (AX-01 through AX-06); manual results were reported passed by the student.
+- [x] Add canonical URL, Open Graph metadata, X summary-card metadata, SVG favicon, robots.txt, and sitemap.xml.
+- [ ] Run Lighthouse on desktop and mobile; record actual Performance, Accessibility, Best Practices, and SEO scores.
+- [ ] Verify the canonical URL, favicon, robots.txt, sitemap.xml, and social preview against the deployed Vercel site.
 - [ ] Test in Microsoft Edge, Mozilla Firefox, and Safari where available.
-- [ ] Verify the Vercel production deployment and add the confirmed public URL.
 - [ ] Re-test the Forest Shield and FindBack live project-card links after the latest portfolio update.
 - [ ] Review the public repository for accidentally committed credentials or secrets.
 - [ ] Confirm that the Chi-Pharmakon screenshot contains only demonstration data approved for public display.
@@ -166,7 +183,7 @@ See [docs/testing-and-evaluation.md](docs/testing-and-evaluation.md) for the tes
 
 ## Deployment
 
-The site is designed for static hosting. Vercel can deploy it directly from the GitHub repository without a build command. The public deployment URL will be added after deployment has been completed and verified.
+The site is deployed as a static website on Vercel at **https://dockiyan.vercel.app/**. It can be deployed directly from the GitHub repository without a build command. The domain was supplied by the developer; the SEO endpoints and social preview still require live deployment verification.
 
 ## Development Notes
 
