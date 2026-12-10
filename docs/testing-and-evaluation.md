@@ -258,3 +258,52 @@ Complete these checks in a browser after synchronizing the latest CSS:
 
 **AX-05 status:** Source review and CSS correction complete. Manual browser verification is pending; do not record AX-05 as passed until the checks above are performed.
 
+## 15. AX-06 — Semantic HTML and Accessible Names
+
+### Static source review
+
+| Check | Source evidence | Status |
+|---|---|---|
+| Document metadata | HTML5 doctype, `lang="en"`, viewport metadata, descriptive page title, and meta description are present. | PASS — static |
+| Landmark structure | A site header, labelled primary navigation, main landmark, labelled content sections, and site footer are present. | PASS — static |
+| Section names | Each of the six page sections references its heading using `aria-labelledby`; every referenced heading ID exists. | PASS — static |
+| Heading hierarchy | One H1 is present. Section headings use H2, subordinate headings use H3, and proficiency group headings use H4. No heading-level jumps were found. | PASS — static |
+| Internal navigation | All in-page fragment links point to existing IDs. No duplicate IDs or broken fragment targets were found. | PASS — static |
+| Images | All 8 static HTML images have non-empty descriptive alternative text. | PASS — static |
+| Theme control | Theme button exposes a switch role, accessible name, and `aria-checked` state; JavaScript updates the checked state when the theme changes. | PASS — static |
+| Mobile navigation | Menu button has an accessible name, `aria-controls`, and `aria-expanded`; JavaScript updates the state and label, closes the menu with Escape, and returns focus to the menu button. | PASS — static |
+| Certificate links and preview | Certificate links have unique accessible names. The dynamically created native dialog is labelled by its heading, has a named close button, receives the selected certificate's alternative text, and restores focus to the opening link. | PASS — static |
+| Project links | Forest Shield and FindBack originally shared the generic accessible name “View live project.” Distinct accessible labels were added while preserving the visible link text. | FIX IMPLEMENTED — browser verification pending |
+| Forms | No form fields are present in this portfolio page; form-label checks are not applicable. | N/A |
+
+**AX-06 status:** Static source review complete. Manual screen-reader and browser verification is pending.
+
+### AX-06 manual verification
+
+1. Use screen-reader landmark navigation and confirm the banner/header, main navigation, main content, and footer are announced.
+2. Open the heading list and confirm one H1 and a logical section/subsection hierarchy.
+3. Navigate to the theme control and confirm its switch state changes when toggled.
+4. At mobile width, operate the navigation button and confirm its expanded/collapsed state and accessible name update; Escape should close it and return focus to the button.
+5. Navigate by links and confirm the Forest Shield and FindBack live project links have distinct accessible names.
+6. Open a certificate preview and confirm the dialog title, certificate image description, close button, and original-image link are announced.
+7. Close the certificate preview with Escape and confirm focus returns to the certificate link.
+
+## 16. Scroll-Reveal Enhancement Checks
+
+The scroll-reveal enhancement was added after the previously reported 12 functional test groups. Static checks and browser checks are recorded separately.
+
+| Test ID | Check | Evidence / result | Status |
+|---|---|---|---|
+| SR-01 | JavaScript syntax | The developer's local validation reported that `node --check` completed for both JavaScript files without errors. | PASS — developer-reported static |
+| SR-02 | Section coverage | Reveal targets are present in Home, About, Technical Proficiencies, Projects, Experience, Certificates, and Contact. | PASS — static |
+| SR-03 | One-time observer behavior | Intersecting targets receive `is-revealed` and are unobserved. | PASS — static |
+| SR-04 | Progressive enhancement | Hidden styling requires the runtime `reveal-ready` class; without JavaScript or Intersection Observer support, content remains visible. | PASS — static |
+| SR-05 | Reduced-motion behavior | Initialization does not hide content when reduced motion is active; a runtime change to reduce disconnects the observer, reveals targets, and removes `reveal-ready`. | PASS — static |
+| SR-06 | Keyboard-focus safeguard | A focused link or button reveals its nearest unrevealed target; `:focus-within` also makes the target visible. | PASS — static |
+| SR-07 | Hover compatibility | Reveal movement uses the independent CSS `translate` property, preserving existing card `transform` hover rules. | PASS — static |
+| SR-08 | Desktop/mobile visual timing | Verify natural reveal timing, stagger, and layout at desktop and mobile sizes. | PENDING — browser |
+| SR-09 | One-time visual behavior | Confirm revealed elements remain visible when scrolling upward and downward again. | PENDING — browser |
+| SR-10 | Reduced-motion browser behavior | Confirm no reveal movement occurs with reduced motion enabled, including a preference change during the session. | PENDING — browser |
+| SR-11 | JavaScript-disabled behavior | Disable JavaScript and confirm all page content remains visible and usable. | PENDING — browser |
+| SR-12 | Theme and hover compatibility | Confirm reveal effects do not interfere with theme switching, project/certificate hover states, or focus indicators. | PENDING — browser |
+
