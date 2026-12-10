@@ -76,7 +76,7 @@ Some visual enhancements use browser APIs such as the View Transition API. A fal
 | FR-03 | The website shall display personal and educational information. | High | Implemented in source; factual content review remains |
 | FR-04 | The website shall showcase categorized technical proficiencies. | High | Implemented in source; responsive layout checked during viewport testing |
 | FR-05 | The website shall display at least three projects with descriptions and images. | High | Three project entries and screenshot assets present; gallery tests reported passed |
-| FR-06 | The website shall provide relevant project links where available. | High | Project-specific email inquiry links reported passed; public demo/source links are not yet supplied |
+| FR-06 | The website shall provide relevant project links where available. | High | Forest Shield and FindBack cards link to their supplied live websites in new tabs; Chi-Pharmakon retains an email inquiry link because it has no hosted website. Re-test the updated card links in the browser. |
 | FR-07 | The website shall display project experience. | Medium | Implemented in source; confirm dates and role descriptions before submission |
 | FR-08 | The website shall display certificates with preview functionality. | Medium | Four certificate assets and preview functionality present; all eight preview checks reported passed |
 | FR-09 | The website shall allow switching between dark and light themes. | Medium | Implemented; theme switching and transition checks reported passed |
@@ -138,7 +138,7 @@ The project is ready for final submission when:
 
 The repository contains the six main page sections, categorized technical proficiency cards, three project screenshots, four certificate image assets, theme logic, particle and portrait scripts, and certificate preview logic.
 
-The recorded static source inspection passed all nine checks. The student subsequently reported that all 12 manual functional test groups (64 individual checklist items) passed in the local browser. The student also reported passing responsive viewport checks at 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1440 × 900, and 844 × 390, including horizontal-overflow checks.
+The recorded static source inspection passed all nine checks. The student subsequently reported that all 12 manual functional test groups (64 individual checklist items) passed in the local browser. The student also reported passing responsive viewport checks at 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1440 × 900, and 844 × 390, including horizontal-overflow checks. After that test cycle, the Forest Shield and FindBack project cards were updated with their supplied live website URLs. The updated external-link behavior requires a focused browser retest. Chi-Pharmakon has no hosted website and therefore retains its email inquiry link.
 
 These manual outcomes are recorded as student-reported results; browser logs and screenshots have not yet been attached. Responsive viewport emulation does not establish testing on separate physical devices.
 
