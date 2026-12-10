@@ -118,21 +118,51 @@ Recommended next steps:
 - Review heading order, landmarks, accessible names, and dialog announcements.
 - Use a screen reader for a basic reading-order check if available.
 
-## 7. Performance and Quality Evaluation — Remaining Work
+## 7. Performance and Quality Evaluation
 
-Lighthouse has not yet been run. Do not enter estimated scores.
+### Lighthouse baseline — December 11, 2026
 
-| Metric | Desktop result | Mobile result | Status |
-|---|---|---|---|
-| Performance score | NOT MEASURED | NOT MEASURED | PENDING |
-| Accessibility score | NOT MEASURED | NOT MEASURED | PENDING |
-| Best Practices score | NOT MEASURED | NOT MEASURED | PENDING |
-| SEO score | NOT MEASURED | NOT MEASURED | PENDING |
-| Largest Contentful Paint (LCP) | NOT MEASURED | NOT MEASURED | PENDING |
-| Cumulative Layout Shift (CLS) | NOT MEASURED | NOT MEASURED | PENDING |
-| Total Blocking Time (TBT) | NOT MEASURED | NOT MEASURED | PENDING |
+The following results were transcribed from the developer-provided PageSpeed Insights screenshots. They are baseline measurements, not final post-fix results.
 
-Run Lighthouse in Chrome DevTools using Navigation mode. Record the date, browser version, device mode, and network settings. Save the generated reports or screenshots as evidence.
+**Test configuration**
+- Tool: Google PageSpeed Insights / Lighthouse 13.7.0.
+- Mobile: emulated Moto G Power; Slow 4G throttling.
+- Desktop: emulated desktop; custom throttling.
+- Report captured: December 11, 2026, 12:43 AM (GMT+8).
+- Real-user field data: unavailable ("No Data").
+
+| Metric | Desktop | Mobile | Assessment |
+|---|---:|---:|---|
+| Performance score | 86 | 99 | Desktop optimization required |
+| Accessibility score | 100 | 100 | Green |
+| Best Practices score | 100 | 100 | Green |
+| SEO score | 92 | 92 | Further SEO diagnostics remain |
+| First Contentful Paint (FCP) | 0.4 s | 1.5 s | Within target |
+| Largest Contentful Paint (LCP) | 0.4 s | 1.5 s | Within target |
+| Total Blocking Time (TBT) | 0 ms | 0 ms | Within target |
+| Cumulative Layout Shift (CLS) | 0.273 | 0.061 | Desktop exceeds 0.1 target; mobile passes |
+| Speed Index | 0.4 s | 1.5 s | Within target |
+
+### Desktop CLS diagnosis and corrective change
+
+The desktop Lighthouse "Layout shift culprits" diagnostic attributed a CLS contribution of 0.273 to the hero introduction text and identified a Google Fonts WOFF2 resource as the layout-shift source. The page loads Manrope from Google Fonts with `display=swap`; the late font replacement can change text metrics and move the hero content.
+
+**Corrective change:** The Google Fonts URL was changed to `display=optional` to avoid a late font swap during the initial page load. This is a targeted mitigation; it must not be treated as successful until Lighthouse is rerun.
+
+### Additional Lighthouse opportunities
+
+| Diagnostic | Mobile estimate | Desktop estimate | Note |
+|---|---:|---:|---|
+| Render-blocking requests | 740 ms | 190 ms | Estimated opportunity, not guaranteed savings |
+| Image delivery | 241 KiB | 416 KiB | Estimated opportunity, not guaranteed savings |
+
+### NFR-02 acceptance status
+
+- Mobile Lighthouse baseline meets the recorded FCP, LCP, TBT, CLS, and Speed Index targets.
+- Desktop FCP, LCP, TBT, and Speed Index meet the recorded targets, but desktop CLS is above the 0.1 target.
+- The Google Fonts loading change requires post-deployment retesting on both mobile and desktop.
+- The SRS three-second full-load target is **not yet verified**. Record the Chrome Network Load event from three runs under simulated Fast 4G and report the median.
+- Do not mark NFR-02 as passed until the post-fix desktop CLS and three-second full-load measurement are documented.
 
 ## 8. Browser Compatibility — Remaining Work
 
