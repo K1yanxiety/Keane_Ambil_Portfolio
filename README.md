@@ -136,22 +136,25 @@ An organizational finance management system concept focused on clear records, or
 
 All three project cards use optimized screenshots of their actual interfaces. The Chi-Pharmakon dashboard screenshot contains sample financial figures and an account-role label; confirm that these are demonstration data and approved for public display before deployment. Project cards currently use email inquiry links; public source-code or live-demo links have not yet been added.
 
-## Requirements and Documentation
+## Testing Status
 
-The project's initial Software Requirements Specification is available in [docs/requirements.md](docs/requirements.md).
+The repository's static source inspection recorded **9 of 9 checks passed**. The student also reported that all **12 manual functional test groups (64 individual checklist items)** passed in the local browser, and responsive viewport checks passed at six viewport sizes.
 
-The requirements document records the final scope, including the decision to exclude the project carousel. The source-level checks and pending manual test cases are documented in [docs/testing-and-evaluation.md](docs/testing-and-evaluation.md).
+These manual results are recorded as student-reported outcomes. They have not been independently captured as browser logs or screenshots. Responsive viewport emulation is not equivalent to testing on separate physical devices.
+
+See [docs/testing-and-evaluation.md](docs/testing-and-evaluation.md) for the test cases, recorded results, evidence limitations, and remaining evaluation tasks.
 
 ## Remaining Tasks
 
-- [ ] Verify all four certificate previews in a browser.
-- [ ] Test the website on desktop and mobile screen sizes.
-- [ ] Check navigation, theme switching, portrait behavior, project links, and certificate previews in a browser.
-- [ ] Confirm the dates and role descriptions in the Project Experience section.
+- [ ] Complete the accessibility audit, including keyboard-only operation, skip link, focus visibility, semantic structure, screen-reader reading order, and color contrast.
+- [ ] Run Lighthouse for desktop and mobile; record actual performance, accessibility, best-practices, and SEO scores.
+- [ ] Test in Microsoft Edge, Mozilla Firefox, and Safari where available.
+- [ ] Verify the Vercel production deployment and add the confirmed public URL.
+- [ ] Review the public repository for accidentally committed credentials or secrets.
 - [ ] Confirm that the Chi-Pharmakon screenshot contains only demonstration data approved for public display.
-- [ ] Run accessibility and performance checks; record actual results rather than estimated scores.
-- [ ] Verify the Vercel deployment and add the confirmed public URL here.
-- [ ] Complete the technical documentation and prepare the project demonstration.
+- [ ] Confirm the dates and role descriptions in the Project Experience section.
+- [ ] Save browser screenshots, console evidence, and Lighthouse reports for the final submission.
+- [ ] Complete the remaining technical documentation and prepare the project demonstration.
 
 ## Deployment
 
