@@ -7,7 +7,7 @@
 - Course: IT110 - Web Systems and Technologies
 - Section: IJY11
 - Instructor: Kier Patrick Empang
-- Version: 1.1
+- Version: 1.2
 - Last updated: December 10, 2026
 
 ## 2. Purpose and Scope
@@ -75,10 +75,10 @@ Some visual enhancements use browser APIs such as the View Transition API. A fal
 | FR-02 | The website shall provide navigation to its main sections. | High | Implemented in source; browser verification pending |
 | FR-03 | The website shall display personal and educational information. | High | Implemented in source |
 | FR-04 | The website shall showcase categorized technical proficiencies. | High | Implemented in source |
-| FR-05 | The website shall display at least three projects with descriptions and images. | High | Three project entries and image references are present |
+| FR-05 | The website shall display at least three projects with descriptions and images. | High | Three project entries and optimized screenshot assets are present |
 | FR-06 | The website shall provide relevant project links where available. | High | Email inquiry links are present; public demo links are not yet supplied |
 | FR-07 | The website shall display project experience. | Medium | Implemented in source; dates and role details should be confirmed |
-| FR-08 | The website shall display certificates with preview functionality. | Medium | Preview code and markup are present; four referenced certificate image files are missing from the current repository |
+| FR-08 | The website shall display certificates with preview functionality. | Medium | Four certificate image assets and preview code are present; browser interaction test pending |
 | FR-09 | The website shall allow switching between dark and light themes. | Medium | Implemented in source; browser verification pending |
 | FR-10 | The website shall retain the selected theme using browser storage. | Medium | Implemented in source; browser verification pending |
 | FR-11 | Project carousel | Medium | Removed from scope by design decision; not part of the final implementation |
@@ -97,7 +97,7 @@ Some visual enhancements use browser APIs such as the View Transition API. A fal
 | NFR-04 | Accessibility | Informative images shall have alternative text and interactive elements shall support keyboard navigation. | Accessibility features are present; audit pending |
 | NFR-05 | Readability | Normal text shall target a minimum contrast ratio of 4.5:1. | Contrast audit pending |
 | NFR-06 | Maintainability | HTML, CSS, JavaScript, and image assets shall be organized into appropriate files and folders. | Implemented in repository structure |
-| NFR-07 | Reliability | Navigation, images, and available external links shall function without errors. | Browser verification pending; certificate assets are missing |
+| NFR-07 | Reliability | Navigation, images, and available external links shall function without errors. | Source image assets are present; browser verification pending |
 | NFR-08 | Security | The public repository shall not contain passwords, private credentials, or secret keys. | Repository review pending |
 | NFR-09 | Availability | The website shall be accessible through a public deployment URL. | Deployment URL not yet verified |
 | NFR-10 | Usability | The interface shall provide consistent navigation, readable typography, and clear interactive controls. | Usability review pending |
@@ -128,15 +128,17 @@ The project is ready for final submission when:
 
 - Version 1.0: Initial requirements specification.
 - Version 1.1: Updated the scope to match the current single-page portfolio; removed the project carousel from scope and added implementation and verification status notes.
+- Version 1.2: Updated asset status after adding all four certificate images and the three project screenshots; recorded static source-check results and retained browser testing as pending.
 
 ## 10. Current Verification Summary
 
-The source repository contains the main page sections, categorized technical proficiency cards, project entries, optimized interface screenshots for Forest Shield and FindBack, theme logic, particle and portrait scripts, and certificate preview logic.
+The source repository contains the six main page sections, categorized technical proficiency cards, three optimized project screenshots, four certificate image assets, theme logic, particle and portrait scripts, and certificate preview logic. Static source checks on December 10, 2026 found no missing local asset references, duplicate HTML IDs, broken internal anchor targets, or image elements without alternative text. The three JavaScript files passed syntax parsing.
 
 The following items remain to be verified or completed:
 
-- Add the four certificate images referenced by the HTML.
+- Verify all four certificate thumbnails and full-size previews in a browser.
 - Confirm project experience dates and descriptions.
 - Perform browser-based functional and responsive testing.
 - Run accessibility and performance audits and record their actual results.
 - Confirm the Vercel deployment and public URL.
+- Confirm that the Chi-Pharmakon screenshot contains only demonstration data approved for public display.
