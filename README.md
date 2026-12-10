@@ -28,10 +28,11 @@ The portfolio is designed as a lightweight static website. It uses semantic HTML
 - **Animated particle background** using Particles.js.
 - **Interactive dotted portrait** rendered with the Canvas API, with a static image fallback.
 - **Technical proficiency cards** grouped into Web Development, UI/UX and Digital Design, Development and Deployment, and Development and Productivity Tools.
-- **Project gallery** featuring Forest Shield, FindBack, and Chi-Pharmakon System, with email inquiry links.
+- **Project gallery** featuring Forest Shield and FindBack with live website links, plus Chi-Pharmakon System with an email inquiry link.
 - **Project experience section** describing selected project roles.
 - **Certificate gallery** with four certificate images and a full-size preview dialog, with direct-image fallback.
-- **Accessibility considerations**, including a skip-to-content link, descriptive image text, visible keyboard focus, and reduced-motion handling.
+- **Accessibility considerations**, including a skip-to-content link, descriptive image text, visible keyboard focus, reduced-motion handling, and keyboard-aware scroll reveals.
+- **One-time scroll-reveal animations** across the portfolio sections, with staggered entrances and reduced-motion support.
 - **Automatic copyright year** in the footer.
 
 > The project carousel was intentionally removed to keep the page simpler and more focused. The project showcase is presented as a static gallery.
