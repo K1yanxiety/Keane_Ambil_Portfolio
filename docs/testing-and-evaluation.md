@@ -192,7 +192,7 @@ Complete or attach the following details for the final submission evidence:
 
 ### Still required before claiming complete quality evaluation
 
-1. Complete the accessibility audit, including contrast and keyboard-only review.
+1. Finish the accessibility audit: complete AX-04 browser/screen-reader verification and AX-05/AX-06.
 2. Run Lighthouse for desktop and mobile and save actual results.
 3. Test in additional browsers, particularly Edge, Firefox, and Safari where available.
 4. Verify the production Vercel deployment and record its public URL.
@@ -200,3 +200,35 @@ Complete or attach the following details for the final submission evidence:
 6. Confirm project experience details and preserve browser-test evidence for submission.
 
 **Conclusion:** The portfolio's functional and responsive test groups have been reported passed in the local browser. The project is not yet fully evaluated for accessibility, measured performance, cross-browser compatibility, security, or production deployment. These remaining checks must be completed before describing the project as fully tested or assigning a final quality score.
+
+## 13. Accessibility Audit Progress
+
+Accessibility checks are being recorded separately from the 12 functional test groups. A reported pass in a manual browser check is distinguished from a source-code inspection.
+
+| Audit ID | Area | Evidence / result | Status |
+|---|---|---|---|
+| AX-01 | Keyboard-only navigation | Student reported all 8 keyboard navigation checks passed. | PASS — user-reported |
+| AX-02 | Skip link and focus visibility | Student reported all 7 browser checks passed. | PASS — user-reported |
+| AX-03 | Color contrast | CSS color-pair calculations passed WCAG AA for the measured text combinations. Student reported all 8 visual checks passed. Interactive control borders were strengthened. | PASS — measured combinations and user-reported visual checks |
+| AX-04 | Image alternative text | Source inspection confirmed all 8 HTML images have alt attributes; decorative particles and theme SVG icons are hidden from assistive technology; the portrait canvas has an accessible name and a descriptive image fallback; certificate preview JavaScript copies the selected thumbnail alt text. Three project screenshot alt descriptions were refined to avoid repeating adjacent project titles. | SOURCE REVIEW COMPLETE — browser/screen-reader verification pending |
+| AX-05 | Reduced motion | Not yet tested. | PENDING |
+| AX-06 | Semantic HTML and accessible names | Not yet tested as a complete audit. | PENDING |
+
+### AX-04 source review details
+
+- Profile portrait fallback: descriptive alternative text identifies the illustration and its subject.
+- Interactive portrait canvas: uses `role="img"` and an accessible label; the canvas remains hidden until initialization succeeds, and the fallback image remains available if initialization fails.
+- Forest Shield, FindBack, and Chi-Pharmakon screenshots: each has concise alternative text describing visible interface content.
+- Certificate images: each has alternative text identifying the certificate, course, and recipient.
+- Decorative particle layer: marked `aria-hidden="true"`.
+- Theme switch SVG icons: marked `aria-hidden="true"`.
+- Certificate preview: the full-size image receives the selected thumbnail's alternative text when opened.
+
+### AX-04 browser verification still required
+
+1. Use a screen reader to navigate the hero and confirm that only the visible portrait representation is announced.
+2. Navigate the three project cards and confirm the screenshot descriptions are useful and do not create unnecessary repetition.
+3. Navigate each certificate link and confirm its accessible name is understandable.
+4. Open a certificate preview and confirm the dialog title and full-size certificate image are announced appropriately.
+5. Close the preview and confirm focus returns to the certificate link.
+
