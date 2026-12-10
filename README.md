@@ -126,15 +126,21 @@ No npm installation, framework setup, or build command is required.
 
 An incident reporting and monitoring concept designed to help surface forest concerns and support clearer field response.
 
+**Live website:** https://forestshield.netlify.app/ — the portfolio project card opens this website in a new tab.
+
 ### FindBack
 
 A lost-and-found web application concept focused on posting and browsing misplaced items and reconnecting people with their belongings.
+
+**Live website:** https://findbackf.netlify.app/ — the portfolio project card opens this website in a new tab.
 
 ### Chi-Pharmakon System
 
 An organizational finance management system concept focused on clear records, organized workflows, and a practical interface.
 
-All three project cards use optimized screenshots of their actual interfaces. The Chi-Pharmakon dashboard screenshot contains sample financial figures and an account-role label; confirm that these are demonstration data and approved for public display before deployment. Project cards currently use email inquiry links; public source-code or live-demo links have not yet been added.
+Chi-Pharmakon does not currently have a hosted website. Its portfolio card remains a project showcase with an email inquiry link; it does not claim to provide a live demo.
+
+All three project cards use optimized screenshots of their actual interfaces. The Chi-Pharmakon dashboard screenshot contains sample financial figures and an account-role label; confirm that these are demonstration data and approved for public display before deployment. The two live-project links open in a new tab and use `rel="noopener noreferrer"`.
 
 ## Testing Status
 
@@ -150,6 +156,7 @@ See [docs/testing-and-evaluation.md](docs/testing-and-evaluation.md) for the tes
 - [ ] Run Lighthouse for desktop and mobile; record actual performance, accessibility, best-practices, and SEO scores.
 - [ ] Test in Microsoft Edge, Mozilla Firefox, and Safari where available.
 - [ ] Verify the Vercel production deployment and add the confirmed public URL.
+- [ ] Re-test the Forest Shield and FindBack live project-card links after the latest portfolio update.
 - [ ] Review the public repository for accidentally committed credentials or secrets.
 - [ ] Confirm that the Chi-Pharmakon screenshot contains only demonstration data approved for public display.
 - [ ] Confirm the dates and role descriptions in the Project Experience section.
