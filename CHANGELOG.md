@@ -5,6 +5,28 @@ in this file.
 
 ## [Unreleased]
 
+### 2026-12-10 — Portfolio Review and Evaluation Preparation
+
+#### Added
+- Added optimized project screenshots for Forest Shield, FindBack, and Chi-Pharmakon.
+- Added a testing and evaluation report separating static checks from pending browser tests.
+
+#### Changed
+- Connected the Chi-Pharmakon project card to its dashboard screenshot.
+- Updated the README and requirements specification to reflect the current assets and implementation.
+
+#### Verified by static inspection
+- All local asset references exist in the repository.
+- Main navigation targets and HTML IDs are valid and unique.
+- All image elements include alternative text.
+- JavaScript files pass syntax parsing.
+- The carousel is absent from the current implementation.
+
+#### Pending
+- Manual browser interaction and responsive testing.
+- Accessibility and Lighthouse evaluation.
+- Production deployment verification.
+
 ### 2026-12-09 — Project Initialization
 
 #### Added
