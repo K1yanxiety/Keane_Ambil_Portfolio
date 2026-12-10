@@ -5,6 +5,21 @@ in this file.
 
 ## [Unreleased]
 
+## 2026-12-10 — Accessibility AX-05 Reduced Motion
+
+#### Reviewed
+- Confirmed the theme switch bypasses the circular View Transition animation when `prefers-reduced-motion: reduce` is active.
+- Confirmed the particle background disables particle movement and hover interaction when reduced motion is active, and responds when the preference changes.
+- Confirmed the interactive dotted portrait does not respond to pointer movement under reduced motion and cancels/reset its animation when the preference becomes active.
+- Identified later technical-proficiency hover rules that could reintroduce transitions after an earlier reduced-motion declaration.
+
+#### Changed
+- Added a final reduced-motion CSS safeguard after all component styles. It disables transitions and CSS animations, disables smooth scrolling, and removes hover transforms when reduced motion is requested.
+
+#### Pending
+- Browser verification with the operating-system reduced-motion preference enabled and disabled.
+- Verify that switching the preference while the page remains open updates particle and portrait behavior without reloading.
+
 ## 2026-12-10 — Accessibility AX-04 Source Review
 
 #### Reviewed
