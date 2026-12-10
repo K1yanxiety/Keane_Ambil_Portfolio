@@ -224,13 +224,15 @@ Accessibility checks are being recorded separately from the 12 functional test g
 - Theme switch SVG icons: marked `aria-hidden="true"`.
 - Certificate preview: the full-size image receives the selected thumbnail's alternative text when opened.
 
-### AX-04 browser verification still required
+### AX-04 manual screen-reader verification — student-reported passed
 
 1. Use a screen reader to navigate the hero and confirm that only the visible portrait representation is announced.
 2. Navigate the three project cards and confirm the screenshot descriptions are useful and do not create unnecessary repetition.
 3. Navigate each certificate link and confirm its accessible name is understandable.
 4. Open a certificate preview and confirm the dialog title and full-size certificate image are announced appropriately.
 5. Close the preview and confirm focus returns to the certificate link.
+
+**AX-04 status:** The student reported that all seven manual screen-reader verification checks passed.
 
 ## 14. AX-05 — Reduced Motion Audit
 
