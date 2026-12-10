@@ -30,7 +30,7 @@ The portfolio is designed as a lightweight static website. It uses semantic HTML
 - **Technical proficiency cards** grouped into Web Development, UI/UX and Digital Design, Development and Deployment, and Development and Productivity Tools.
 - **Project gallery** featuring Forest Shield, FindBack, and Chi-Pharmakon System, with email inquiry links.
 - **Project experience section** describing selected project roles.
-- **Certificate gallery markup and preview dialog**. The certificate image assets still need to be added to the repository; see [Remaining Tasks](#remaining-tasks).
+- **Certificate gallery** with four certificate images and a full-size preview dialog, with direct-image fallback.
 - **Accessibility considerations**, including a skip-to-content link, descriptive image text, visible keyboard focus, and reduced-motion handling.
 - **Automatic copyright year** in the footer.
 
@@ -65,11 +65,16 @@ Keane_Ambil_Portfolio/
 ├── docs/
 │   └── requirements.md
 ├── images/
+│   ├── cert-css.webp
+│   ├── cert-cybersecurity.webp
+│   ├── cert-html.webp
+│   ├── cert-javascript.webp
+│   ├── chi-pharmakon-dashboard.webp
 │   ├── chi-pharmakon.svg
-│   ├── findback.svg
 │   ├── findback-homepage.webp
-│   ├── forest-shield.svg
+│   ├── findback.svg
 │   ├── forest-shield-dashboard.webp
+│   ├── forest-shield.svg
 │   └── portrait.webp
 ├── js/
 │   ├── interactions.js
@@ -128,7 +133,7 @@ A lost-and-found web application concept focused on posting and browsing misplac
 
 An organizational finance management system concept focused on clear records, organized workflows, and a practical interface.
 
-The Forest Shield and FindBack cards use optimized screenshots of their actual interfaces. The Chi-Pharmakon card still uses an SVG illustration pending confirmation that its dashboard screenshot contains only data approved for public display. Project cards currently use email inquiry links; public source-code or live-demo links have not yet been added.
+All three project cards use optimized screenshots of their actual interfaces. The Chi-Pharmakon dashboard screenshot contains sample financial figures and an account-role label; confirm that these are demonstration data and approved for public display before deployment. Project cards currently use email inquiry links; public source-code or live-demo links have not yet been added.
 
 ## Requirements and Documentation
 
@@ -138,14 +143,10 @@ The requirements document must be kept aligned with the implemented website. In 
 
 ## Remaining Tasks
 
-- [ ] Add the four certificate image files referenced by the HTML to the `images/` directory:
-  - `cert-html.webp`
-  - `cert-css.webp`
-  - `cert-javascript.webp`
-  - `cert-cybersecurity.webp`
-- [ ] Update the requirements document to reflect the final scope and the removal of the carousel.
+- [ ] Verify all four certificate previews in a browser.
 - [ ] Test the website on desktop and mobile screen sizes.
 - [ ] Check navigation, theme switching, portrait behavior, project links, and certificate previews in a browser.
+- [ ] Confirm that the Chi-Pharmakon screenshot contains only demonstration data approved for public display.
 - [ ] Run accessibility and performance checks; record actual results rather than estimated scores.
 - [ ] Verify the Vercel deployment and add the confirmed public URL here.
 - [ ] Complete the technical documentation and prepare the project demonstration.
