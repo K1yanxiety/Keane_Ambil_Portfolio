@@ -67,7 +67,9 @@ Keane_Ambil_Portfolio/
 ├── images/
 │   ├── chi-pharmakon.svg
 │   ├── findback.svg
+│   ├── findback-homepage.webp
 │   ├── forest-shield.svg
+│   ├── forest-shield-dashboard.webp
 │   └── portrait.webp
 ├── js/
 │   ├── interactions.js
@@ -126,7 +128,7 @@ A lost-and-found web application concept focused on posting and browsing misplac
 
 An organizational finance management system concept focused on clear records, organized workflows, and a practical interface.
 
-The current project cards use email inquiry links. Public source-code or live-demo links have not yet been added.
+The Forest Shield and FindBack cards use optimized screenshots of their actual interfaces. The Chi-Pharmakon card still uses an SVG illustration pending confirmation that its dashboard screenshot contains only data approved for public display. Project cards currently use email inquiry links; public source-code or live-demo links have not yet been added.
 
 ## Requirements and Documentation
 

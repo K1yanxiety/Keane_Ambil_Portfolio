@@ -131,7 +131,7 @@ The project is ready for final submission when:
 
 ## 10. Current Verification Summary
 
-The source repository contains the main page sections, categorized technical proficiency cards, project entries, theme logic, particle and portrait scripts, and certificate preview logic.
+The source repository contains the main page sections, categorized technical proficiency cards, project entries, optimized interface screenshots for Forest Shield and FindBack, theme logic, particle and portrait scripts, and certificate preview logic.
 
 The following items remain to be verified or completed:
 
