@@ -5,6 +5,26 @@ in this file.
 
 ## [Unreleased]
 
+## 2026-12-10 — Functional Testing Completion
+
+#### Verified by student-reported manual testing
+- Completed all 12 functional test groups, covering initial loading, navigation, themes, theme persistence, mobile navigation, project gallery, certificate previews, interactive portrait, particle background, contact links, and footer behavior.
+- Completed responsive viewport checks at 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1440 × 900, and 844 × 390.
+- Reported no unintended horizontal overflow at the tested viewport sizes.
+- Recorded 64 individual manual checklist items as passed.
+
+#### Changed
+- Updated the testing and evaluation report to distinguish static source checks, student-reported browser results, and pending quality audits.
+- Updated the requirements specification and README to reflect the completed local functional and responsive checks.
+
+#### Pending
+- Full accessibility and WCAG contrast audit.
+- Lighthouse desktop and mobile measurements.
+- Cross-browser testing in Edge, Firefox, and Safari.
+- Production Vercel deployment verification.
+- Repository security review and public screenshot privacy confirmation.
+- Capture and retain browser screenshots, console evidence, and Lighthouse reports for submission.
+
 ### 2026-12-10 — Portfolio Review and Evaluation Preparation
 
 #### Added
