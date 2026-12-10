@@ -1,77 +1,170 @@
 # Keane Ambil — Developer Portfolio
 
-## Project Overview
+A responsive, single-page developer portfolio built with HTML, CSS, and vanilla JavaScript. It presents my background, education, technical proficiencies, selected projects, project experience, certificates, and contact information.
 
-A personal developer portfolio website designed to showcase
-my educational background, technical skills, projects,
-development experience, and professional achievements.
-
-This project is developed as a final requirement for IT110
-Web Systems and Technologies at Caraga State University.
+Developed for **IT110 — Web Systems and Technologies** at **Caraga State University**.
 
 ## Developer Information
 
-- Name: Keane Jon D. Ambil
-- Program: Bachelor of Science in Information Technology
-- Section: IJY11
-- University: Caraga State University
-- Instructor: Kier Patrick Empang
+| Detail | Information |
+|---|---|
+| Name | Keane Jon D. Ambil |
+| Program | Bachelor of Science in Information Technology |
+| Section | IJY11 |
+| University | Caraga State University |
+| Instructor | Kier Patrick Empang |
+| Academic Year | 2026–2027 |
 
-## Project Objectives
+## Project Overview
 
-- Develop a clean and responsive portfolio website.
-- Apply semantic HTML5 and modern CSS techniques.
-- Implement interactive features using JavaScript.
-- Practice version control using Git and GitHub.
-- Deploy the website to a publicly accessible hosting platform.
-- Document and test the development process.
+The portfolio is designed as a lightweight static website. It uses semantic HTML for structure, CSS for layout and responsive styling, and JavaScript for interactive features. The project is maintained with Git and GitHub.
 
-## Planned Features
+## Implemented Features
 
-- Responsive navigation
-- Interactive hero section
-- About me and educational background
-- Skills and technologies showcase
-- Project gallery
-- Development experience timeline
-- Certificate gallery
-- Dark and light mode
-- Contact section
+- **Single-page navigation** linking to Home, About, Projects, Experience, Certificates, and Contact.
+- **Responsive layout** with a collapsible mobile navigation menu.
+- **Dark and light themes**, including saved theme preference through local storage.
+- **Circular theme transition** on browsers that support the View Transition API, with a non-animated fallback.
+- **Animated particle background** using Particles.js.
+- **Interactive dotted portrait** rendered with the Canvas API, with a static image fallback.
+- **Technical proficiency cards** grouped into Web Development, UI/UX and Digital Design, Development and Deployment, and Development and Productivity Tools.
+- **Project gallery** featuring Forest Shield, FindBack, and Chi-Pharmakon System, with email inquiry links.
+- **Project experience section** describing selected project roles.
+- **Certificate gallery markup and preview dialog**. The certificate image assets still need to be added to the repository; see [Remaining Tasks](#remaining-tasks).
+- **Accessibility considerations**, including a skip-to-content link, descriptive image text, visible keyboard focus, and reduced-motion handling.
+- **Automatic copyright year** in the footer.
 
-## Planned Technology Stack
+> The project carousel was intentionally removed to keep the page simpler and more focused. The project showcase is presented as a static gallery.
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Git and GitHub
-- Visual Studio Code
-- Vercel
+## Technology Stack
 
-## Development Roadmap
+| Technology / Tool | Use |
+|---|---|
+| HTML5 | Semantic page structure and content |
+| CSS3 | Layout, responsive styling, themes, and transitions |
+| JavaScript (vanilla) | Navigation, theme behavior, and interactive features |
+| Canvas API | Dotted portrait rendering |
+| Web Storage API | Remembering the selected theme |
+| View Transition API | Circular theme transition where supported |
+| Particles.js | Animated hero background |
+| Google Fonts — Manrope | Website typography |
+| Git | Local version control |
+| GitHub | Source-code repository |
+| Visual Studio Code | Development environment |
+| Vercel | Intended static-site hosting platform; deployment URL pending verification |
 
-- [x] Repository setup
-- [x] Requirements specification
-- [ ] System and interface design
-- [ ] HTML implementation
-- [ ] CSS styling
-- [ ] JavaScript interactivity
-- [ ] Responsive design
-- [ ] Testing and optimization
-- [ ] Deployment
-- [ ] Technical documentation
+The website does not require a package installation or build step. Google Fonts and Particles.js are loaded from external CDNs, so those resources require an internet connection.
 
-## Development Approach
+## Project Structure
 
-The website will be progressively reconstructed and refined
-using an existing portfolio prototype as a design reference.
-Each development milestone will be tracked through meaningful
-Git commits and supporting documentation.
+```text
+Keane_Ambil_Portfolio/
+├── css/
+│   ├── interactions.css
+│   └── style.css
+├── docs/
+│   └── requirements.md
+├── images/
+│   ├── chi-pharmakon.svg
+│   ├── findback.svg
+│   ├── forest-shield.svg
+│   └── portrait.webp
+├── js/
+│   ├── interactions.js
+│   ├── portrait-data.js
+│   └── script.js
+├── .gitignore
+├── CHANGELOG.md
+├── README.md
+└── index.html
+```
 
-## Project Status
+## Run Locally
 
-Currently in development.
+### Requirements
 
-## Academic Information
+- A computer with a modern web browser.
+- Visual Studio Code (recommended).
+- The Live Server extension for Visual Studio Code (recommended).
+- An internet connection for external CDN resources.
 
-IT110 — Web Systems and Technologies
-Academic Year 2026–2027
+### Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/K1yanxiety/Keane_Ambil_Portfolio.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd Keane_Ambil_Portfolio
+   ```
+
+3. Open the folder in Visual Studio Code:
+
+   ```bash
+   code .
+   ```
+
+4. Open `index.html` with the Live Server extension.
+
+No npm installation, framework setup, or build command is required.
+
+## Project Showcase
+
+### Forest Shield
+
+An incident reporting and monitoring concept designed to help surface forest concerns and support clearer field response.
+
+### FindBack
+
+A lost-and-found web application concept focused on posting and browsing misplaced items and reconnecting people with their belongings.
+
+### Chi-Pharmakon System
+
+An organizational finance management system concept focused on clear records, organized workflows, and a practical interface.
+
+The current project cards use email inquiry links. Public source-code or live-demo links have not yet been added.
+
+## Requirements and Documentation
+
+The project's initial Software Requirements Specification is available in [docs/requirements.md](docs/requirements.md).
+
+The requirements document must be kept aligned with the implemented website. In particular, the project carousel requirement should be removed or marked as intentionally excluded because the carousel is no longer part of the design.
+
+## Remaining Tasks
+
+- [ ] Add the four certificate image files referenced by the HTML to the `images/` directory:
+  - `cert-html.webp`
+  - `cert-css.webp`
+  - `cert-javascript.webp`
+  - `cert-cybersecurity.webp`
+- [ ] Update the requirements document to reflect the final scope and the removal of the carousel.
+- [ ] Test the website on desktop and mobile screen sizes.
+- [ ] Check navigation, theme switching, portrait behavior, project links, and certificate previews in a browser.
+- [ ] Run accessibility and performance checks; record actual results rather than estimated scores.
+- [ ] Verify the Vercel deployment and add the confirmed public URL here.
+- [ ] Complete the technical documentation and prepare the project demonstration.
+
+## Deployment
+
+The site is designed for static hosting. Vercel can deploy it directly from the GitHub repository without a build command. The public deployment URL will be added after deployment has been completed and verified.
+
+## Development Notes
+
+The portfolio was developed progressively:
+
+1. Repository initialization and requirements planning.
+2. HTML structure for the portfolio sections.
+3. CSS styling and responsive layouts.
+4. JavaScript interactions and visual refinements.
+5. Documentation, testing, and deployment preparation.
+
+Changes are tracked in the repository's Git commit history. See [CHANGELOG.md](CHANGELOG.md) for recorded project milestones.
+
+---
+
+**IT110 — Web Systems and Technologies**  
+**Caraga State University · Academic Year 2026–2027**
