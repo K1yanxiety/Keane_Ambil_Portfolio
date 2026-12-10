@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-    
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Developer portfolio of Keane Jon D. Ambil, a BS Information Technology student at Caraga State University.">
     <title>Doc Keane | Developer Portfolio</title>
     <meta name="theme-color" content="#f8f8f8">
+    <script>
+        // Apply the preferred theme before loading the stylesheets.
+        let initialTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+            const stored = localStorage.getItem('theme');
+            if (stored === 'light' || stored === 'dark') initialTheme = stored;
+        } catch (error) { /* Storage may be unavailable. */ }
+        document.documentElement.dataset.theme = initialTheme;
+        document.querySelector('meta[name="theme-color"]').content = initialTheme === 'dark' ? '#080808' : '#f8f8f8';
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
     <script src="js/portrait-data.js" defer></script>
     <script src="js/script.js" defer></script>
     <link rel="stylesheet" href="css/interactions.css">
-<script src="js/interactions.js" defer></script>
+    <script src="js/interactions.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Navigation -->
     <header class="site-header">
         <a class="brand" href="#home">Doc Keane</a>
@@ -30,12 +40,12 @@
             <a href="#contact">Contact</a>
         </nav>
         <div class="tools">
-            <button class="theme-toggle" id="theme-toggle" type="button" hidden>Dark mode</button>
+            <button class="theme-toggle switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode" hidden><span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A8.5 8.5 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5Z"/></svg></span></button>
             <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false" hidden>☰</button>
         </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
         <!-- Home -->
         <section class="hero" id="home" aria-labelledby="hero-title">
             <div class="particles-layer" id="particles-js" aria-hidden="true"></div>
@@ -52,19 +62,6 @@
                 <canvas class="dot-portrait" role="img" aria-label="Dotted illustration of Keane Jon D. Ambil wearing an embroidered barong" hidden></canvas>
                 <img class="portrait-fallback" src="images/portrait.webp" width="799" height="1000" alt="Black ink illustration of Keane Jon D. Ambil wearing an embroidered barong">
             </figure>
-        </section>
-
-        <!-- Guiding ideas: static until carousel functionality is added -->
-        <section class="carousel" aria-label="Guiding ideas">
-            <div class="carousel-row">
-                <div class="viewport">
-                    <div class="track">
-                        <p class="slide">Ideas into interfaces</p>
-                        <p class="slide">Design for people</p>
-                        <p class="slide">Build for the web</p>
-                    </div>
-                </div>
-            </div>
         </section>
 
         <!-- About and education -->
@@ -85,74 +82,74 @@
                     </ol>
                 </div>
             </div>
-           <!-- Technical Proficiencies -->
-<div class="tools-list" id="skills">
+            <!-- Technical Proficiencies -->
+            <div class="tools-list" id="skills">
 
-    <h3>Technical Proficiencies</h3>
-    <p class="skills-subtitle">
-        Development stack, design practices, and technical workflows
-    </p>
+                <h3>Technical Proficiencies</h3>
+                <p class="skills-subtitle">
+                    Development stack, design practices, and technical workflows
+                </p>
 
-    <div class="skills-grid">
+                <div class="skills-grid">
 
-        <article class="skill-card">
-            <h4>Web Development</h4>
-            <ul class="skills">
-                <li>HTML5 &amp; Semantic Markup</li>
-                <li>CSS3</li>
-                <li>JavaScript (ES6+)</li>
-                <li>DOM Manipulation</li>
-                <li>Canvas API</li>
-                <li>Web Storage API</li>
-                <li>Particles.js</li>
-                <li>Responsive Web Development</li>
-                <li>CSS Grid &amp; Flexbox</li>
-            </ul>
-        </article>
+                    <article class="skill-card">
+                        <h4>Web Development</h4>
+                        <ul class="skills">
+                            <li>HTML5 &amp; Semantic Markup</li>
+                            <li>CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>DOM Manipulation</li>
+                            <li>Canvas API</li>
+                            <li>Web Storage API</li>
+                            <li>Particles.js</li>
+                            <li>Responsive Web Development</li>
+                            <li>CSS Grid &amp; Flexbox</li>
+                        </ul>
+                    </article>
 
-        <article class="skill-card">
-            <h4>UI/UX &amp; Digital Design</h4>
-            <ul class="skills">
-                <li>Figma</li>
-                <li>Adobe Creative Cloud</li>
-                <li>Wireframing</li>
-                <li>Prototyping</li>
-                <li>Design Systems</li>
-                <li>Visual Hierarchy</li>
-                <li>Web Accessibility</li>
-                <li>Interaction Design</li>
-            </ul>
-        </article>
+                    <article class="skill-card">
+                        <h4>UI/UX &amp; Digital Design</h4>
+                        <ul class="skills">
+                            <li>Figma</li>
+                            <li>Adobe Creative Cloud</li>
+                            <li>Wireframing</li>
+                            <li>Prototyping</li>
+                            <li>Design Systems</li>
+                            <li>Visual Hierarchy</li>
+                            <li>Web Accessibility</li>
+                            <li>Interaction Design</li>
+                        </ul>
+                    </article>
 
-        <article class="skill-card">
-            <h4>Development &amp; Deployment</h4>
-            <ul class="skills">
-                <li>Git</li>
-                <li>GitHub</li>
-                <li>Version Control</li>
-                <li>Git CLI</li>
-                <li>Static Web Hosting</li>
-                <li>Deployment Workflows</li>
-                <li>Dependency Integration</li>
-            </ul>
-        </article>
+                    <article class="skill-card">
+                        <h4>Development &amp; Deployment</h4>
+                        <ul class="skills">
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Version Control</li>
+                            <li>Git CLI</li>
+                            <li>Static Web Hosting</li>
+                            <li>Deployment Workflows</li>
+                            <li>Dependency Integration</li>
+                        </ul>
+                    </article>
 
-        <article class="skill-card">
-            <h4>Development &amp; Productivity Tools</h4>
-            <ul class="skills">
-                <li>Visual Studio Code</li>
-                <li>Chrome DevTools</li>
-                <li>Live Server</li>
-                <li>Microsoft Office</li>
-                <li>Technical Documentation</li>
-                <li>Debugging</li>
-                <li>Responsive Testing</li>
-            </ul>
-        </article>
+                    <article class="skill-card">
+                        <h4>Development &amp; Productivity Tools</h4>
+                        <ul class="skills">
+                            <li>Visual Studio Code</li>
+                            <li>Chrome DevTools</li>
+                            <li>Live Server</li>
+                            <li>Microsoft Office</li>
+                            <li>Technical Documentation</li>
+                            <li>Debugging</li>
+                            <li>Responsive Testing</li>
+                        </ul>
+                    </article>
 
-    </div>
+                </div>
 
-</div>
+            </div>
         </section>
 
         <!-- Projects -->
@@ -163,16 +160,19 @@
                     <img src="images/forest-shield.svg" width="520" height="260" loading="lazy" alt="Forest Shield monitoring dashboard concept">
                     <h3>Forest Shield</h3>
                     <p>An incident reporting and monitoring concept designed to help surface forest concerns and support clearer field response.</p>
+                    <a class="link project-link" href="mailto:keanjonambil5@gmail.com?subject=Forest%20Shield%20inquiry">Email about Forest Shield <span aria-hidden="true">↗</span></a>
                 </article>
                 <article class="project">
                     <img src="images/findback.svg" width="520" height="260" loading="lazy" alt="FindBack item discovery interface concept">
                     <h3>FindBack</h3>
                     <p>A lost-and-found web application focused on making it easier to post, browse, and reconnect people with misplaced items.</p>
+                    <a class="link project-link" href="mailto:keanjonambil5@gmail.com?subject=FindBack%20inquiry">Email about FindBack <span aria-hidden="true">↗</span></a>
                 </article>
                 <article class="project">
                     <img src="images/chi-pharmakon.svg" width="520" height="260" loading="lazy" alt="Chi-Pharmakon finance management interface concept">
                     <h3>Chi-Pharmakon System</h3>
                     <p>A finance management system for an organization, focused on clear records, organized workflows, and a practical interface.</p>
+                    <a class="link project-link" href="mailto:keanjonambil5@gmail.com?subject=Chi-Pharmakon%20System%20inquiry">Email about Chi-Pharmakon <span aria-hidden="true">↗</span></a>
                 </article>
             </div>
         </section>

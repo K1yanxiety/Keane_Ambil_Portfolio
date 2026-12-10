@@ -3,35 +3,49 @@ const root = document.documentElement;
 const themeButton = document.getElementById('theme-toggle');
 const menuButton = document.getElementById('menu-toggle');
 const navigation = document.getElementById('site-nav');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let transitioning = false;
 
 function setTheme(theme, save = false) {
     root.dataset.theme = theme;
     const dark = theme === 'dark';
-    themeButton.textContent = dark ? 'Light mode' : 'Dark mode';
-    themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeButton.setAttribute('aria-checked', String(dark));
     document.querySelector('meta[name="theme-color"]').content = dark ? '#080808' : '#f8f8f8';
-
     if (save) {
-        try {
-            localStorage.setItem('theme', theme);
-        } catch (error) {
-            // The toggle still works if browser storage is blocked.
-        }
+        try { localStorage.setItem('theme', theme); } catch (error) { /* Storage may be unavailable. */ }
         document.dispatchEvent(new Event('themechange'));
     }
 }
 
-let savedTheme = 'light';
-try {
-    if (localStorage.getItem('theme') === 'dark') savedTheme = 'dark';
-} catch (error) {
-    // Use light mode when storage is unavailable.
-}
-setTheme(savedTheme);
+// The initial theme is set before CSS loads in index.html.
+setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
 themeButton.addEventListener('click', function () {
+    if (transitioning) return;
     const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme, true);
+    if (!document.startViewTransition || reduceMotion.matches) {
+        setTheme(nextTheme, true);
+        return;
+    }
+    const rect = themeButton.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    transitioning = true;
+    try {
+        const transition = document.startViewTransition(() => setTheme(nextTheme, true));
+        transition.ready.then(() => root.animate({
+            clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
+        }, {
+            duration: 550,
+            easing: 'ease-in-out',
+            pseudoElement: '::view-transition-new(root)'
+        })).catch(() => {});
+        transition.finished.catch(() => {}).finally(() => { transitioning = false; });
+    } catch (error) {
+        transitioning = false;
+        setTheme(nextTheme, true);
+    }
 });
 
 // 2. Mobile navigation
@@ -74,57 +88,65 @@ root.classList.add('js-ready');
 (function () {
     const host = document.getElementById('particles-js');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!host || typeof window.particlesJS !== 'function' || reducedMotion.matches) return;
-
+    if (!host || typeof window.particlesJS !== 'function') return;
     const small = window.innerWidth < 700;
-    function particleColor() {
-        return root.dataset.theme === 'dark' ? '#f2f2f2' : '#1a1a1a';
-    }
+    const dark = () => root.dataset.theme === 'dark';
+    const particleColor = () => dark() ? '#f2f2f2' : '#1a1a1a';
+    const particleOpacity = () => dark() ? 0.7 : 0.6;
+    const lineOpacity = () => dark() ? 0.32 : 0.3;
     const color = particleColor();
 
-    try { window.particlesJS('particles-js', {
-        particles: {
-           number: { value: small ? 38 : 85, density: { enable: true, value_area: 900 } },
-            color: { value: color },
-            shape: { type: 'circle' },
-            opacity: { value: 0.55 },
-            size: { value: small ? 2.8 : 3.5, random: true },
-            line_linked: { enable: true, distance: small ? 110 : 150, color: color, opacity: 0.28, width: 1 },
-            move: { enable: true, speed: 1, out_mode: 'out' }
-        },
-        interactivity: {
-            detect_on: 'window',
-            events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: false }, resize: true },
-            modes: { grab: { distance: 170, line_linked: { opacity: 0.6 } } }
-        },
-        retina_detect: true
-    }); } catch (error) { host.replaceChildren(); return; }
-
-    // Update the existing particles rather than creating another canvas.
-    document.addEventListener('themechange', function () {
-        const instance = (window.pJSDom || []).find(function (entry) {
-            return entry.pJS.canvas.el.parentElement === host;
+    try {
+        window.particlesJS('particles-js', {
+            particles: {
+                number: { value: small ? 38 : 85, density: { enable: true, value_area: 900 } },
+                color: { value: color },
+                shape: { type: 'circle' },
+                opacity: { value: particleOpacity() },
+                size: { value: small ? 2.8 : 3.5, random: true },
+                line_linked: { enable: true, distance: small ? 110 : 150, color, opacity: lineOpacity(), width: 1 },
+                move: { enable: !reducedMotion.matches, speed: 1, out_mode: 'out' }
+            },
+            interactivity: {
+                detect_on: 'window',
+                events: { onhover: { enable: !reducedMotion.matches, mode: 'grab' }, onclick: { enable: false }, resize: true },
+                modes: { grab: { distance: 170, line_linked: { opacity: 0.6 } } }
+            },
+            retina_detect: true
         });
+    } catch (error) { host.replaceChildren(); return; }
+
+    function getInstance() {
+        return (window.pJSDom || []).find(entry => entry.pJS.canvas.el.parentElement === host)?.pJS;
+    }
+
+    document.addEventListener('themechange', function () {
+        const instance = getInstance();
         if (!instance) return;
-        const p = instance.pJS.particles;
-        const shade = root.dataset.theme === 'dark' ? 242 : 26;
+        const p = instance.particles;
+        const shade = dark() ? 242 : 26;
         const rgb = { r: shade, g: shade, b: shade };
         p.color.value = particleColor();
+        p.opacity.value = particleOpacity();
         p.line_linked.color = particleColor();
         p.line_linked.color_rgb_line = rgb;
-        p.array.forEach(function (particle) { particle.color.rgb = rgb; });
+        p.line_linked.opacity = lineOpacity();
+        p.array.forEach(function (particle) {
+            particle.color.rgb = rgb;
+            particle.opacity = particleOpacity();
+        });
+        // A static canvas must be redrawn explicitly after a theme change.
+        if (!p.move.enable) instance.fn.particlesDraw();
     });
 
-    // Stop motion when the preference changes; reload to re-enable particles.
     reducedMotion.addEventListener('change', function (event) {
-        if (!event.matches) return;
-        const instance = (window.pJSDom || []).find(function (entry) {
-            return entry.pJS.canvas.el.parentElement === host;
-        });
-        if (instance) {
-            instance.pJS.particles.move.enable = false;
-            instance.pJS.interactivity.events.onhover.enable = false;
-        }
+        const instance = getInstance();
+        if (!instance) return;
+        // Cancel the old animation loop before starting or drawing a still frame.
+        cancelAnimationFrame(instance.tmp.drawAnimFrame);
+        instance.particles.move.enable = !event.matches;
+        instance.interactivity.events.onhover.enable = !event.matches;
+        instance.fn.vendors.draw();
     });
 })();
 
@@ -215,3 +237,7 @@ root.classList.add('js-ready');
         }
     });
 })();
+
+// 5. Keep the copyright year current.
+const copyrightYear = document.getElementById('year');
+if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();

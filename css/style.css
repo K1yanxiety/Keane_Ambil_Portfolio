@@ -39,6 +39,9 @@ button { font: inherit; }
     gap: 16px;
     padding: 16px max(var(--pad), calc((100% - var(--wrap)) / 2));
     background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
 }
 .brand, body > header > a { font-weight: 800; text-decoration: none; white-space: nowrap; }
@@ -66,7 +69,7 @@ nav a:hover { color: var(--text); text-decoration: underline; text-underline-off
 .link { font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
 
 /* 4. Home and portrait */
-#home, .section, .carousel, .foot {
+#home, .section, .foot {
     width: min(calc(100% - 2 * var(--pad)), var(--wrap));
     margin-inline: auto;
 }
@@ -93,13 +96,6 @@ h1 span { display: block; color: var(--quiet); }
 }
 .portrait img { width: 100%; mix-blend-mode: multiply; }
 
-/* 5. Guiding ideas (static until JavaScript is added) */
-.carousel { padding-block: clamp(24px, 4vw, 40px); border-top: 1px solid var(--line); }
-.carousel-row, .viewport { min-width: 0; }
-.track { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
-.slide { font-size: clamp(1.15rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
-.slide:not(:first-child) { color: var(--quiet); }
-
 /* 6. Shared sections */
 .section { border-top: 1px solid var(--line); padding-block: clamp(64px, 10vw, 128px); }
 h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 700; line-height: 1.1; letter-spacing: -.065em; margin-bottom: clamp(32px, 5vw, 64px); }
@@ -108,7 +104,7 @@ h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 /* 7. About, education and skills */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 80px; }
 .prose { display: grid; align-content: start; gap: 20px; max-width: 40rem; color: var(--muted); font-size: 1.05rem; }
-.statement { font-size: clamp(1.4rem, 2.8vw, 2.1rem); color: var(--text); line-height: 1.35; letter-spacing: -.04em; }
+.statement { font-weight: 300; font-size: clamp(1.4rem, 2.8vw, 2.1rem); color: var(--text); line-height: 1.3; letter-spacing: -.04em; }
 .statement strong { font-weight: 800; }
 .timeline { list-style: none; padding: 0; margin-top: 14px; }
 .timeline li { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); }
@@ -161,7 +157,6 @@ h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
     .projects, .certs { grid-template-columns: 1fr; }
     .nav, header nav { gap: 8px 16px; width: 100%; }
     nav a { font-size: .85rem; }
-    .track { flex-direction: column; align-items: flex-start; }
     .section { padding-block: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -242,50 +237,173 @@ h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 }
 .portrait img { object-fit: contain; }
 .portrait [hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) {
-    .particles-layer { display: none; }
-}
 
-/* 16. Certificate and project visual improvements */
 
-/* Larger certificate gallery */
+/* 14. Certificate and project visual improvements */
 .certs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 32px;
+    max-width: 800px;
+    margin: 0 auto;
+    gap: 28px;
 }
-
 .cert-open {
     border-radius: 8px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
-
-/* Project image borders and shadows */
 .project img {
     border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: 8px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     transition: box-shadow 0.3s ease;
 }
-
-.project:hover img {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-/* Dark mode adjustments */
+.project:hover img { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
 [data-theme="dark"] .project img,
 [data-theme="dark"] .cert-open {
     border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
-
-[data-theme="dark"] .project:hover img {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+[data-theme="dark"] .project:hover img { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); }
+@media (max-width: 639px) {
+    .certs { grid-template-columns: 1fr; gap: 32px; }
 }
 
-/* Mobile certificate layout */
-@media (max-width: 639px) {
-    .certs {
-        grid-template-columns: 1fr;
-        gap: 32px;
+/* 15. Technical proficiency cards */
+.tools-list h3 { margin-bottom: 8px; }
+.skills-subtitle { color: var(--muted); margin-bottom: 24px; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.skill-card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .65);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.skill-card h4 { margin: 0 0 16px; font-size: 1rem; font-weight: 700; }
+.skill-card .skills { gap: 8px; font: 500 .8rem/1.5 "Manrope", Arial, sans-serif; }
+.skill-card .skills li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 10px;
+    background: var(--bg);
+    overflow-wrap: anywhere;
+}
+.skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0, 0, 0, .08); }
+[data-theme="dark"] .skill-card { background: #111; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); }
+@media (max-width: 640px) { .skills-grid { grid-template-columns: 1fr; } }
+
+/* 16. Animated theme switch (adapted from the original prototype) */
+.theme-toggle.switch {
+    position: relative;
+    width: 58px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color .2s;
+}
+.knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    transition: transform .35s cubic-bezier(.5, 1.6, .4, 1);
+}
+[data-theme="dark"] .knob { transform: translateX(26px); }
+.knob svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+[data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* 17. Accessible navigation and clickable project cards */
+.skip-link {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-radius: 6px;
+    transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus { transform: translateY(0); }
+.project { position: relative; }
+.project-link { justify-self: start; font-size: .9rem; }
+.project-link::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.project-link:focus-visible::after { outline: 2px solid var(--text); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+    .skill-card:hover { transform: none; }
+    .knob { transition: none; }
+}
+
+/* Technical proficiency hover animations */
+
+.skill-card {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.skill-card .skills li {
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .skill-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--quiet);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
     }
+
+    [data-theme="dark"] .skill-card:hover {
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .skill-card .skills li:hover {
+        transform: scale(1.06);
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .skill-card:hover,
+    .skill-card .skills li:hover {
+        transform: none;
+    }
+}
+
+
+/* Keep the normal arrow cursor on proficiency cards */
+.skill-card,
+.skill-card * {
+    cursor: default;
 }
