@@ -192,7 +192,7 @@ Complete or attach the following details for the final submission evidence:
 
 ### Still required before claiming complete quality evaluation
 
-1. Finish the accessibility audit: complete AX-04 browser/screen-reader verification and AX-05/AX-06.
+1. Finish the accessibility audit: complete AX-05 browser verification and AX-06 semantic HTML review. AX-04 manual verification has been reported passed by the student.
 2. Run Lighthouse for desktop and mobile and save actual results.
 3. Test in additional browsers, particularly Edge, Firefox, and Safari where available.
 4. Verify the production Vercel deployment and record its public URL.
@@ -231,4 +231,30 @@ Accessibility checks are being recorded separately from the 12 functional test g
 3. Navigate each certificate link and confirm its accessible name is understandable.
 4. Open a certificate preview and confirm the dialog title and full-size certificate image are announced appropriately.
 5. Close the preview and confirm focus returns to the certificate link.
+
+## 14. AX-05 — Reduced Motion Audit
+
+### Source-code review
+
+| Area | Source behavior inspected | Status |
+|---|---|---|
+| Theme transition | JavaScript checks `prefers-reduced-motion` and skips the circular View Transition when reduction is requested. | SOURCE REVIEW PASS |
+| Particle background | Particle movement and pointer-hover interaction are disabled when reduction is requested. A change listener cancels the prior animation frame and redraws the particles in a still state. | SOURCE REVIEW PASS |
+| Interactive portrait | Pointer-driven animation is bypassed while reduced motion is requested. When the preference becomes active, the pending animation frame is cancelled and the portrait resets to its still position. | SOURCE REVIEW PASS |
+| CSS hover and component transitions | Later technical-proficiency rules could reintroduce transitions after an earlier reduced-motion declaration. A final CSS safeguard was added after all component styles. | FIX IMPLEMENTED — browser verification pending |
+| Smooth scrolling | Reduced-motion safeguard forces automatic scrolling. | FIX IMPLEMENTED — browser verification pending |
+
+### AX-05 browser verification
+
+Complete these checks in a browser after synchronizing the latest CSS:
+
+1. Enable the operating system's reduced-motion preference, then reload the portfolio. Confirm particles remain still and do not react to pointer hover.
+2. With reduced motion enabled, move the pointer around the portrait. Confirm the dotted portrait does not shift or animate.
+3. With reduced motion enabled, switch between dark and light mode. Confirm the theme changes without the expanding circular transition.
+4. Hover over project cards, certificates, skill cards, and skill tags. Confirm there are no animated lifts, scaling, or transitions.
+5. Navigate between page sections. Confirm scrolling is not smooth/animated.
+6. While the page remains open, disable reduced motion. Confirm particle and portrait motion can resume on subsequent interaction.
+7. While the page remains open, re-enable reduced motion. Confirm active particle animation stops and portrait motion resets without requiring a reload.
+
+**AX-05 status:** Source review and CSS correction complete. Manual browser verification is pending; do not record AX-05 as passed until the checks above are performed.
 
