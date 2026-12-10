@@ -5,6 +5,21 @@ in this file.
 
 ## [Unreleased]
 
+## 2026-12-10 — Accessibility AX-04 Source Review
+
+#### Reviewed
+- Confirmed all 8 HTML image elements have an `alt` attribute.
+- Confirmed the portrait fallback has descriptive alternative text and the interactive canvas has an accessible name.
+- Confirmed the decorative particle layer and theme SVG icons are hidden from assistive technology.
+- Confirmed the certificate preview script copies the selected certificate thumbnail's alternative text to the full-size preview image.
+
+#### Changed
+- Refined Forest Shield, FindBack, and Chi-Pharmakon screenshot alternative text to focus on visible screenshot content without repeating the adjacent project titles.
+
+#### Pending
+- Student browser verification of the image descriptions and certificate preview announcements with a screen reader.
+- Screen-reader compatibility testing across at least one desktop browser and one mobile platform, if available.
+
 ## 2026-12-10 — Live Project Links
 
 #### Changed
