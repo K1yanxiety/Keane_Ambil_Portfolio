@@ -50,15 +50,15 @@
         <section class="hero" id="home" aria-labelledby="hero-title">
             <div class="particles-layer" id="particles-js" aria-hidden="true"></div>
             <div class="hero-copy">
-                <p class="meta">BS Information Technology, Caraga State University</p>
-                <h1 id="hero-title">Designing for <span class="quiet">the web.</span></h1>
-                <p class="lead">I'm Keane Jon D. Ambil, a third-year student who builds responsive, usable, and accessible interfaces.</p>
-                <div class="actions">
+                <p class="meta" data-reveal>BS Information Technology, Caraga State University</p>
+                <h1 id="hero-title" data-reveal data-reveal-delay="70">Designing for <span class="quiet">the web.</span></h1>
+                <p class="lead" data-reveal data-reveal-delay="140">I'm Keane Jon D. Ambil, a third-year student who builds responsive, usable, and accessible interfaces.</p>
+                <div class="actions" data-reveal data-reveal-delay="210">
                     <a class="btn btn-primary" href="#projects">Explore my work</a>
                     <a class="btn" href="#contact">Contact me</a>
                 </div>
             </div>
-            <figure class="portrait">
+            <figure class="portrait" data-reveal data-reveal-delay="140">
                 <canvas class="dot-portrait" role="img" aria-label="Dotted illustration of Keane Jon D. Ambil wearing an embroidered barong" hidden></canvas>
                 <img class="portrait-fallback" src="images/portrait.webp" width="799" height="1000" alt="Black ink illustration of Keane Jon D. Ambil wearing an embroidered barong">
             </figure>
@@ -66,13 +66,13 @@
 
         <!-- About and education -->
         <section class="section" id="about" aria-labelledby="about-title">
-            <h2 id="about-title">A little about me</h2>
+            <h2 id="about-title" data-reveal>A little about me</h2>
             <div class="about-grid">
-                <div class="prose">
+                <div class="prose" data-reveal data-reveal-delay="70">
                     <p class="statement">I'm a <strong>third-year BS Information Technology student</strong> at <strong>Caraga State University</strong>, focused on web development, responsive interfaces, usability, and accessibility.</p>
                     <p>I like taking an idea from a rough concept to a clear, working page, and I learn most through hands-on projects.</p>
                 </div>
-                <div>
+                <div data-reveal data-reveal-delay="140">
                     <h3>Education</h3>
                     <ol class="timeline">
                         <li><span class="meta">Elementary</span><strong>Butuan Central Elementary School</strong></li>
@@ -85,14 +85,14 @@
             <!-- Technical Proficiencies -->
             <div class="tools-list" id="skills">
 
-                <h3>Technical Proficiencies</h3>
-                <p class="skills-subtitle">
+                <h3 data-reveal>Technical Proficiencies</h3>
+                <p class="skills-subtitle" data-reveal data-reveal-delay="60">
                     Development stack, design practices, and technical workflows
                 </p>
 
                 <div class="skills-grid">
 
-                    <article class="skill-card">
+                    <article class="skill-card" data-reveal>
                         <h4>Web Development</h4>
                         <ul class="skills">
                             <li>HTML5 &amp; Semantic Markup</li>
@@ -107,7 +107,7 @@
                         </ul>
                     </article>
 
-                    <article class="skill-card">
+                    <article class="skill-card" data-reveal data-reveal-delay="70">
                         <h4>UI/UX &amp; Digital Design</h4>
                         <ul class="skills">
                             <li>Figma</li>
@@ -121,7 +121,7 @@
                         </ul>
                     </article>
 
-                    <article class="skill-card">
+                    <article class="skill-card" data-reveal data-reveal-delay="140">
                         <h4>Development &amp; Deployment</h4>
                         <ul class="skills">
                             <li>Git</li>
@@ -134,7 +134,7 @@
                         </ul>
                     </article>
 
-                    <article class="skill-card">
+                    <article class="skill-card" data-reveal data-reveal-delay="210">
                         <h4>Development &amp; Productivity Tools</h4>
                         <ul class="skills">
                             <li>Visual Studio Code</li>
@@ -154,22 +154,37 @@
 
         <!-- Projects -->
         <section class="section" id="projects" aria-labelledby="projects-title">
-            <h2 id="projects-title">Selected projects</h2>
+            <h2 id="projects-title" data-reveal>Selected projects</h2>
             <div class="projects">
-                <article class="project">
-                    <img src="images/forest-shield-dashboard.webp" width="640" height="320" loading="lazy" decoding="async" alt="Dashboard showing incident summaries and forestry reporting navigation">
+                <article class="project" data-reveal>
+                    <img src="images/forest-shield-dashboard.webp"
+                         width="640"
+                         height="320"
+                         loading="lazy"
+                         decoding="async"
+                         alt="Dashboard showing incident summaries and forestry reporting navigation">
                     <h3>Forest Shield</h3>
                     <p>A prototype interface for reporting forestry observations and viewing incident review progress.</p>
                     <a class="link project-link project-live-link" href="https://forestshield.netlify.app/" target="_blank" rel="noopener noreferrer">View live project <span aria-hidden="true">↗</span></a>
                 </article>
-                <article class="project">
-                    <img src="images/findback-homepage.webp" width="640" height="320" loading="lazy" decoding="async" alt="Campus lost-and-found homepage with sign-in and item-reporting options">
+                <article class="project" data-reveal data-reveal-delay="80">
+                    <img src="images/findback-homepage.webp"
+                         width="640"
+                         height="320"
+                         loading="lazy"
+                         decoding="async"
+                         alt="Campus lost-and-found homepage with sign-in and item-reporting options">
                     <h3>FindBack</h3>
                     <p>A campus lost-and-found interface where users can sign in to browse reports, report an item, or respond to a lost-item listing.</p>
                     <a class="link project-link project-live-link" href="https://findbackf.netlify.app/" target="_blank" rel="noopener noreferrer">View live project <span aria-hidden="true">↗</span></a>
                 </article>
-                <article class="project">
-                    <img src="images/chi-pharmakon-dashboard.webp" width="640" height="320" loading="lazy" decoding="async" alt="Finance dashboard showing semester budget monitoring, approved expenses, and event-level financial summaries">
+                <article class="project" data-reveal data-reveal-delay="160">
+                    <img src="images/chi-pharmakon-dashboard.webp"
+                         width="640"
+                         height="320"
+                         loading="lazy"
+                         decoding="async"
+                         alt="Finance dashboard showing semester budget monitoring, approved expenses, and event-level financial summaries">
                     <h3>Chi-Pharmakon System</h3>
                     <p>A finance management system for an organization, focused on clear records, organized workflows, and a practical interface.</p>
                     <a class="link project-link" href="mailto:keanjonambil5@gmail.com?subject=Chi-Pharmakon%20System%20inquiry">Email about Chi-Pharmakon <span aria-hidden="true">↗</span></a>
@@ -179,19 +194,19 @@
 
         <!-- Experience -->
         <section class="section" id="experience" aria-labelledby="experience-title">
-            <h2 id="experience-title">Project experience</h2>
+            <h2 id="experience-title" data-reveal>Project experience</h2>
             <div class="roles">
-                <article>
+                <article data-reveal>
                     <h3>FindBack</h3>
                     <p><strong>Lead Developer, two months</strong><br>September - October 2026 (estimated)</p>
                     <p>Lost-and-found web application focused on posting and browsing misplaced items.</p>
                 </article>
-                <article>
+                <article data-reveal data-reveal-delay="80">
                     <h3>Forest Shield</h3>
                     <p><strong>UI/UX Design</strong><br>October - November 2026 (estimated)</p>
                     <p>Interface design for forest incident reporting and monitoring.</p>
                 </article>
-                <article>
+                <article data-reveal data-reveal-delay="160">
                     <h3>Chi-Pharmakon System</h3>
                     <p><strong>Web Deployment (Planned)</strong><br>January 2027 (tentative)</p>
                     <p>Preparing to bring the organization's finance management system online.</p>
@@ -201,9 +216,9 @@
 
         <!-- Certificates: links work without JavaScript -->
         <section class="section" id="certificates" aria-labelledby="certificates-title">
-            <h2 id="certificates-title">Certificates</h2>
+            <h2 id="certificates-title" data-reveal>Certificates</h2>
             <div class="certs">
-                <article class="cert">
+                <article class="cert" data-reveal>
                     <a class="cert-open" href="images/cert-html.webp" aria-label="View Introduction to HTML certificate">
                         <img src="images/cert-html.webp" width="1754" height="1238" loading="lazy" alt="Sololearn Introduction to HTML certificate awarded to Keane Jon D. Ambil">
                     </a>
@@ -211,7 +226,7 @@
                     <p class="meta">Sololearn, <time datetime="2026-08-17">17 August 2026</time></p>
                     <p>Covers page structure, semantic elements, links, and images.</p>
                 </article>
-                <article class="cert">
+                <article class="cert" data-reveal data-reveal-delay="70">
                     <a class="cert-open" href="images/cert-css.webp" aria-label="View Introduction to CSS certificate">
                         <img src="images/cert-css.webp" width="1754" height="1238" loading="lazy" alt="Sololearn Introduction to CSS certificate awarded to Keane Jon D. Ambil">
                     </a>
@@ -219,7 +234,7 @@
                     <p class="meta">Sololearn, <time datetime="2026-08-17">17 August 2026</time></p>
                     <p>Covers selectors, styling, and the box model.</p>
                 </article>
-                <article class="cert">
+                <article class="cert" data-reveal data-reveal-delay="140">
                     <a class="cert-open" href="images/cert-javascript.webp" aria-label="View Introduction to JavaScript certificate">
                         <img src="images/cert-javascript.webp" width="1754" height="1238" loading="lazy" alt="Sololearn Introduction to JavaScript certificate awarded to Keane Jon D. Ambil">
                     </a>
@@ -227,7 +242,7 @@
                     <p class="meta">Sololearn, <time datetime="2026-08-18">18 August 2026</time></p>
                     <p>Covers variables, control flow, and functions.</p>
                 </article>
-                <article class="cert">
+                <article class="cert" data-reveal data-reveal-delay="210">
                     <a class="cert-open" href="images/cert-cybersecurity.webp" aria-label="View Foundations of Cybersecurity certificate">
                         <img src="images/cert-cybersecurity.webp" width="851" height="660" loading="lazy" alt="Google Foundations of Cybersecurity course certificate on Coursera awarded to Keane Jon Ambil">
                     </a>
@@ -240,9 +255,9 @@
 
         <!-- Contact -->
         <section class="section contact" id="contact" aria-labelledby="contact-title">
-            <h2 id="contact-title">Let's build something useful.</h2>
-            <p>I'm open to conversations about web projects, collaboration, and chances to keep learning.</p>
-            <div class="actions">
+            <h2 id="contact-title" data-reveal>Let's build something useful.</h2>
+            <p data-reveal data-reveal-delay="70">I'm open to conversations about web projects, collaboration, and chances to keep learning.</p>
+            <div class="actions" data-reveal data-reveal-delay="140">
                 <a class="btn btn-primary" href="mailto:keanjonambil5@gmail.com?subject=Hello%20Keane">Email me</a>
                 <a class="link" href="mailto:keanjonambil5@gmail.com">keanjonambil5@gmail.com</a>
                 <a class="link" href="https://github.com/K1yanxiety">GitHub</a>

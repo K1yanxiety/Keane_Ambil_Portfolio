@@ -34,3 +34,34 @@
 @media (max-width: 639px) {
     .cert-full { max-height: 58vh; }
 }
+
+/* One-time scroll reveals. Content is hidden only after JavaScript initializes. */
+.reveal-ready [data-reveal] {
+    --reveal-delay: 0ms;
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+        opacity 600ms ease-out var(--reveal-delay),
+        translate 600ms ease-out var(--reveal-delay);
+}
+
+.reveal-ready [data-reveal].is-revealed,
+.reveal-ready [data-reveal]:focus-within {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.reveal-ready [data-reveal][data-reveal-delay="60"] { --reveal-delay: 60ms; }
+.reveal-ready [data-reveal][data-reveal-delay="70"] { --reveal-delay: 70ms; }
+.reveal-ready [data-reveal][data-reveal-delay="80"] { --reveal-delay: 80ms; }
+.reveal-ready [data-reveal][data-reveal-delay="140"] { --reveal-delay: 140ms; }
+.reveal-ready [data-reveal][data-reveal-delay="160"] { --reveal-delay: 160ms; }
+.reveal-ready [data-reveal][data-reveal-delay="210"] { --reveal-delay: 210ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-ready [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}

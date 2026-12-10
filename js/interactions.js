@@ -1,3 +1,41 @@
+// One-time reveal-on-scroll enhancement
+(function () {
+    const elements = Array.from(document.querySelectorAll('[data-reveal]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!elements.length || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+    document.documentElement.classList.add('reveal-ready');
+
+    const reveal = function (element) {
+        element.classList.add('is-revealed');
+        observer.unobserve(element);
+    };
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) reveal(entry.target);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -8% 0px'
+    });
+
+    elements.forEach(function (element) { observer.observe(element); });
+
+    // A keyboard user must never tab to content that is still visually hidden.
+    document.addEventListener('focusin', function (event) {
+        const element = event.target.closest('[data-reveal]');
+        if (element && !element.classList.contains('is-revealed')) reveal(element);
+    });
+
+    reducedMotion.addEventListener('change', function (event) {
+        if (!event.matches) return;
+        observer.disconnect();
+        elements.forEach(function (element) { element.classList.add('is-revealed'); });
+        document.documentElement.classList.remove('reveal-ready');
+    });
+})();
+
 // Full-size certificate previews
 (function () {
     const links = document.querySelectorAll('.cert-open');
