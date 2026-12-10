@@ -256,7 +256,7 @@ Complete these checks in a browser after synchronizing the latest CSS:
 6. While the page remains open, disable reduced motion. Confirm particle and portrait motion can resume on subsequent interaction.
 7. While the page remains open, re-enable reduced motion. Confirm active particle animation stops and portrait motion resets without requiring a reload.
 
-**AX-05 status:** Source review and CSS correction complete. Manual browser verification is pending; do not record AX-05 as passed until the checks above are performed.
+**AX-05 status:** Source review and CSS correction complete. The student reported that all seven browser verification checks passed, including live preference changes.
 
 ## 15. AX-06 — Semantic HTML and Accessible Names
 
@@ -273,10 +273,10 @@ Complete these checks in a browser after synchronizing the latest CSS:
 | Theme control | Theme button exposes a switch role, accessible name, and `aria-checked` state; JavaScript updates the checked state when the theme changes. | PASS — static |
 | Mobile navigation | Menu button has an accessible name, `aria-controls`, and `aria-expanded`; JavaScript updates the state and label, closes the menu with Escape, and returns focus to the menu button. | PASS — static |
 | Certificate links and preview | Certificate links have unique accessible names. The dynamically created native dialog is labelled by its heading, has a named close button, receives the selected certificate's alternative text, and restores focus to the opening link. | PASS — static |
-| Project links | Forest Shield and FindBack originally shared the generic accessible name “View live project.” Distinct accessible labels were added while preserving the visible link text. | FIX IMPLEMENTED — browser verification pending |
+| Project links | Forest Shield and FindBack originally shared the generic accessible name “View live project.” Distinct accessible labels were added while preserving the visible link text. | FIX IMPLEMENTED — manual AX-06 checks reported passed |
 | Forms | No form fields are present in this portfolio page; form-label checks are not applicable. | N/A |
 
-**AX-06 status:** Static source review complete. Manual screen-reader and browser verification is pending.
+**AX-06 status:** Static source review complete. The student reported that all seven manual browser and screen-reader checks passed.
 
 ### AX-06 manual verification
 
@@ -306,4 +306,30 @@ The scroll-reveal enhancement was added after the previously reported 12 functio
 | SR-10 | Reduced-motion browser behavior | Confirm no reveal movement occurs with reduced motion enabled, including a preference change during the session. | PENDING — browser |
 | SR-11 | JavaScript-disabled behavior | Disable JavaScript and confirm all page content remains visible and usable. | PENDING — browser |
 | SR-12 | Theme and hover compatibility | Confirm reveal effects do not interfere with theme switching, project/certificate hover states, or focus indicators. | PENDING — browser |
+
+## 17. SEO Metadata and Search-Crawl Evaluation
+
+### Static source and repository review
+
+| Test ID | Check | Implementation / evidence | Status |
+|---|---|---|---|
+| SEO-01 | Canonical URL | The document head declares `https://dockiyan.vercel.app/` as the canonical URL. | PASS — static |
+| SEO-02 | Open Graph metadata | The page declares website type, site name, title, description, canonical page URL, locale, image URL, image type, dimensions, and image alternative text. | PASS — static |
+| SEO-03 | X (Twitter) card | The page declares a summary card, title, description, image URL, and image alternative text. | PASS — static |
+| SEO-04 | Favicon | A scalable SVG favicon is linked from the document head. | PASS — static |
+| SEO-05 | robots.txt | The file allows public crawling and declares the sitemap URL. | PASS — file review |
+| SEO-06 | sitemap.xml | The XML sitemap lists the canonical single-page portfolio URL and its recorded last-modified date. | PASS — file review |
+| SEO-07 | Production endpoint availability | Verify the canonical page, favicon, robots.txt, and sitemap.xml over the deployed HTTPS domain. | PENDING — live deployment |
+| SEO-08 | Social preview rendering | Verify that supported social platforms retrieve the title, description, and existing portrait image. | PENDING — external preview |
+| SEO-09 | Lighthouse SEO score | Run Lighthouse in desktop and mobile configurations and record the actual score and diagnostics. | PENDING — browser audit |
+
+### SEO implementation notes
+
+- Production domain supplied by the developer: `https://dockiyan.vercel.app/`.
+- Canonical URL and sitemap use the root page because this portfolio is a single-page website.
+- The social preview uses the existing portrait illustration at `/images/portrait.webp` (799 × 1000). It is a portrait-format image rather than a dedicated 1200 × 630 landscape social card; social platforms may crop or display it differently.
+- No social account handle was supplied, so no `twitter:site` or `twitter:creator` value was invented.
+- Search-engine indexing and rich social previews are not guaranteed by metadata alone. Live endpoint checks and crawler/platform preview checks remain necessary.
+
+**SEO setup status:** Metadata and crawl files implemented in the repository. Live deployment verification and Lighthouse scoring remain pending.
 
