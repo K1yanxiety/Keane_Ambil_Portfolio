@@ -408,3 +408,28 @@ h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 .skill-card * {
     cursor: default;
 }
+
+/* Final reduced-motion safeguard: keep this after all component hover rules. */
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .project:hover,
+    .project:focus-within,
+    .cert:hover,
+    .cert:focus-within,
+    .skill-card:hover,
+    .skill-card .skills li:hover {
+        transform: none !important;
+    }
+}
