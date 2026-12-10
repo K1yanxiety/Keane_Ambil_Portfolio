@@ -5,6 +5,27 @@ in this file.
 
 ## [Unreleased]
 
+## 2026-12-10 — Scroll-Reveal and AX-06 Semantic Review
+
+#### Added
+- Added one-time reveal-on-scroll animations across Home, About, Technical Proficiencies, Projects, Experience, Certificates, and Contact using Intersection Observer.
+- Added restrained fade-and-rise transitions with short stagger delays.
+- Added a keyboard-focus safeguard so links and buttons inside unrevealed content are revealed before focus is obscured.
+
+#### Accessibility
+- Kept content visible when JavaScript or Intersection Observer is unavailable.
+- Respected `prefers-reduced-motion` and revealed all content if the preference changes to reduce during a session.
+- Preserved existing focus indicators, project hover behavior, theme transitions, navigation, project links, and certificate previews.
+- Added distinct accessible names to the Forest Shield and FindBack live project links so they can be distinguished in screen-reader link lists.
+
+#### Semantic source review
+- Confirmed document language, title, primary landmarks, section labels, heading hierarchy, internal fragment targets, image alternative text, and accessible names/states for the theme and mobile navigation controls.
+- Confirmed the dynamically created native certificate dialog has an accessible title, a named close button, a descriptive preview image, and focus restoration.
+
+#### Pending
+- Manual browser verification of scroll reveal timing, one-time behavior, reduced motion, and JavaScript-disabled behavior.
+- Manual screen-reader verification of landmarks, controls, project links, and certificate dialog behavior.
+
 ## 2026-12-10 — Accessibility AX-05 Reduced Motion
 
 #### Reviewed
