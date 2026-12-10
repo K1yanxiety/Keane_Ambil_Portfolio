@@ -1,6 +1,6 @@
 /* Certificate preview controls */
 .cert-close {
-    border: 1px solid var(--line);
+    border: 1px solid var(--control-border);
     background: var(--bg);
     color: var(--text);
     border-radius: 999px;
